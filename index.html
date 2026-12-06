@@ -185,6 +185,10 @@ section{padding:48px 0}
 .cmp li{display:flex;gap:7px;align-items:flex-start;font-size:14.5px;line-height:1.3;color:var(--ink);font-weight:600;padding:5px 0}
 .cmp i{flex:none;font-style:normal;font-weight:900;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:1px}
 .cmp .cx{background:#D92D20}.cmp .cv{background:#16A34A}
+.prob-topicos{list-style:none;display:inline-grid;gap:10px;margin:0 auto 4px;padding:0;text-align:left}
+.prob-topicos li{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.3;color:var(--ink)}
+.prob-topicos i{flex:none;font-style:normal;font-weight:900;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:#D92D20}
+.prob-topicos b{color:var(--navy)}
 @media (min-width:821px){.cmp{grid-template-columns:1fr}}
 .vd .vd-app{color:var(--ink);background:#FFF4DC;border-left:3px solid var(--cta);padding:10px 12px;border-radius:6px}
 .vd .vd-app b{color:#9A5B00}
@@ -624,7 +628,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
   <div class="wrap">
     <div class="center narrow">
       <h2>Os 3 principais problemas que vamos resolver para você</h2>
-      <p class="lead">Você não precisa mais se preocupar em demorar para enviar o orçamento, em guardar tudo de cabeça ou com o cliente achando que você não é profissional.</p>
+            <p class="lead">Você não precisa mais se preocupar com:</p>
+      <ul class="prob-topicos">
+        <li><i>✕</i><span><b>Demora</b> para enviar o orçamento ao cliente</span></li>
+        <li><i>✕</i><span><b>Informação guardada</b> de cabeça</span></li>
+        <li><i>✕</i><span><b>Cliente achando</b> que você não é profissional</span></li>
+      </ul>
     </div>
     <div class="vd-grid">
 
