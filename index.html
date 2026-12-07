@@ -1004,5 +1004,9 @@ document.documentElement.classList.add('anima');
 ['.historia'].forEach(function(sel){var h=document.querySelector(sel);if(!h)return;
 new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){h.classList.add('vis');o.disconnect();}})},{threshold:.25}).observe(h);});})();
 </script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pepperpay.com.br"]');
+if(a&&window.fbq){fbq('track','InitiateCheckout',{content_name:'OrçaFrio',content_type:'product',value:97,currency:'BRL',num_items:1});}},true);
+</script>
 </body>
 </html>
