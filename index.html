@@ -414,6 +414,24 @@ details[open] summary:after{content:"−"}
 details p{color:var(--muted);margin:0 0 15px}
 
 .final{background:var(--navy);color:#fff;text-align:center}
+.btn-sub{display:block;margin-top:12px;font-size:14px;font-weight:600;opacity:.8}
+.tudo li em{position:absolute;right:0;top:12px;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);background:#E3F5EA;border-radius:999px;padding:2px 8px}
+.tudo li{padding-right:84px}
+.pilha{background:var(--soft);padding-bottom:0}
+.soma{max-width:500px;margin:30px auto 0;text-align:center;background:#fff;border:2px dashed var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.soma span{font-weight:700;color:var(--muted)}
+.soma s{font-family:Archivo,Inter,sans-serif;font-size:34px;font-weight:900;color:#D92D20;text-decoration-thickness:3px}
+.soma b{font-family:Archivo,Inter,sans-serif;font-size:19px;color:var(--navy)}
+#preco{scroll-margin-top:12px}
+.depois{max-width:500px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.depois h3{margin:0 0 10px;font-size:19px;color:var(--navy);text-align:center}
+.depois ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:10px}
+.depois li{counter-increment:d;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.depois li:before{content:counter(d);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cta);color:#1B1300;font-weight:900;font-family:Archivo,Inter,sans-serif;font-size:15px}
+.depois b{color:var(--navy)}
+.final-recap{color:#DCEAF5;font-size:19px;max-width:560px;margin:0 auto 18px}
+.ps{max-width:560px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#DCEAF5;font-size:17px;text-align:left}
+.ps b{color:var(--cta)}
 .final .lead{color:#BBD3E6}
 footer{background:#071827;color:#8FA6B8;font-size:14px;padding:26px 0}
 footer a{color:#BFD3E2}
@@ -640,10 +658,63 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
     <div class="ad-fecho">
       <h2>Mais orçamento <mark class="marca">aprovado</mark>, mais <mark class="marca">dinheiro no bolso</mark></h2>
       <img class="ad-foto" src="tecnico-feliz.jpg" alt="Técnico instalando o ar-condicionado na casa da cliente, os dois sorrindo" loading="lazy">
-      <a class="btn" href="#preco">Quero fechar mais serviço</a>
+      <a class="btn" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub">Pagamento único · 7 dias de garantia</small>
     </div>
   </div>
 </section>
+
+<section class="dentro">
+  <div class="wrap">
+    <div class="center narrow">
+      <span class="dentro-rot">O aplicativo por dentro</span>
+      <h2>Veja o aplicativo OrçaFrio por dentro</h2>
+    </div>
+        <div class="dentro-video">
+      <video class="dv" muted loop playsinline preload="none" poster="video-orcamento-whatsapp.jpg" data-src="video-orcamento-whatsapp.mp4" aria-label="Técnico em cima da escada manda um áudio no WhatsApp e mostra o orçamento em PDF que o OrçaFrio devolveu"></video>
+      <p class="dv-leg"><i></i>Ele manda um áudio direto no WhatsApp e recebe o orçamento na hora</p>
+    </div>
+    <div class="center narrow dentro-txt">
+      <p class="lead">É assim que ele fica na tela do seu celular. Com um toque você vê:</p>
+    </div>
+    <ul class="dentro-tops">
+      <li><i style="background:var(--sky)">R$</i>O seu preço</li>
+      <li><i style="background:var(--ok)">✓</i>Quem aprovou o orçamento</li>
+      <li><i style="background:var(--cta);color:#1B1300">!</i>Quem está na hora da limpeza</li>
+      <li class="zap"><i style="background:var(--zap)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></i>E o orçamento você faz direto no seu WhatsApp</li>
+    </ul>
+    <div class="dentro-grid">
+      <div class="dentro-cel dc1"><div class="dentro-fone"><div class="phone cel"><div class="screen app-scr"><div class="sb sb-app"><b>8:10</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="14.0" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div>
+<div class="pwa-top"><b>OrçaFrio</b><small>JR Refrigeração</small></div>
+<div class="pwa-body"><div class="pwa-t">Meus preços</div>
+<div class="pr-lista"><div class="pr-l"><span>Instalação split 9 mil</span><b>R$ 650,00</b></div><div class="pr-l"><span>Instalação split 12 mil</span><b>R$ 750,00</b></div><div class="pr-l"><span>Instalação split 18 mil</span><b>R$ 900,00</b></div><div class="pr-l"><span>Limpeza de split</span><b>R$ 180,00</b></div><div class="pr-l"><span>Visita técnica</span><b>R$ 80,00</b></div><div class="pr-l"><span>Tubo de cobre (metro)</span><b>R$ 42,00</b></div><div class="pr-l"><span>Isolamento e fita</span><b>R$ 45,00</b></div></div>
+<div class="pr-add">+ Adicionar serviço</div></div>
+<div class="pwa-nav"><span>Orçamentos</span><span>Lembretes</span><span class="on">Tabela</span></div>
+</div></div><span class="dentro-selo s1"><i style="background:var(--sky);color:#fff;font-size:10px">R$</i>Você define o preço</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/></svg></span><span class="dentro-aba">Aba Tabela</span><h3>Seu preço, do seu jeito</h3><p>Você coloca o valor de cada serviço uma vez. Todo orçamento sai com ele.</p></div></div>
+      <div class="dentro-cel dc2"><div class="dentro-fone"><div class="phone cel"><div class="screen app-scr"><div class="sb sb-app"><b>8:10</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="14.0" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div>
+<div class="pwa-top"><b>OrçaFrio</b><small>JR Refrigeração</small></div>
+<div class="pwa-body"><div class="pwa-t">Orçamentos</div>
+<div class="orc-c"><div class="lin"><b>Carlos Souza</b><strong>R$ 1.390,00</strong></div><small>Instalação split 12 mil</small><span class="st ok">Aprovado em 05/12 às 14h24</span><span class="sinal">Sinal pedido no Pix: <b>R$ 250,00</b></span></div>
+<div class="orc-c"><div class="lin"><b>Ana Lima</b><strong>R$ 360,00</strong></div><small>Limpeza de 2 splits</small><span class="st esp">Aguardando o cliente · enviado hoje às 9h10</span></div>
+<div class="orc-c"><div class="lin"><b>Marcos Pereira</b><strong>R$ 220,00</strong></div><small>Troca de capacitor</small><span class="st ok">Aprovado em 04/12 às 18h05</span></div></div>
+<div class="pwa-nav"><span class="on">Orçamentos</span><span>Lembretes</span><span>Tabela</span></div>
+</div></div><span class="dentro-selo s2"><i style="background:var(--ok);color:#fff;font-size:12px">✓</i>Aprovado com dia e hora</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="dentro-aba">Aba Orçamentos</span><h3>Saiba quem já aprovou</h3><p>Cada orçamento mostra se o cliente aprovou, o dia e a hora, e o sinal que você pediu no Pix.</p></div></div>
+      <div class="dentro-cel dc3"><div class="dentro-fone"><div class="phone cel"><div class="screen app-scr"><div class="sb sb-app"><b>8:10</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="14.0" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div>
+<div class="pwa-top"><span class="volta">‹ Voltar</span><b>Carlos Souza</b><small>Ficha do cliente</small></div>
+<div class="pwa-body"><div class="fi"><span>Aparelho</span><b>Split 12 mil BTUs</b><small>Sala</small></div>
+<div class="fi"><span>Serviço feito</span><b>06/12/2026 · Instalação</b><small>Ordem de Serviço nº 0128</small><small>Garantia até 06/03/2027</small></div>
+<div class="fi lp"><span>Próxima limpeza</span><b>06/06/2027</b><em>daqui a 6 meses</em></div></div>
+<div class="pwa-nav"><span>Orçamentos</span><span>Lembretes</span><span>Tabela</span></div>
+</div></div><span class="dentro-selo s3"><i style="background:var(--cta);color:#1B1300;font-size:12px">!</i>Hora da limpeza</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="dentro-aba">Ficha do cliente</span><h3>Saiba quem chamar no mês fraco</h3><p>Na ficha de cada cliente fica o aparelho, o que você já fez e quando é a próxima limpeza.</p></div></div>
+      <div class="dentro-cel dc4"><div class="dentro-fone"><div class="phone cel"><div class="screen"><div class="wa"><div class="sb"><b>14:11</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="12.6" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div><div class="wa-top"><span class="wa-volta"><svg viewBox="0 0 12 20" width="10" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><em>8</em></span><span class="wa-av app"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#0A2238" font-family="Archivo,Arial">O</text></svg></span><div class="wa-quem"><b>OrçaFrio</b><small>online</small></div><span class="wa-acoes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M15.5 10.6l6-3.4v9.6l-6-3.4z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5.2 3.5h3.1l1.6 4.1-2.1 1.5a11 11 0 0 0 7.1 7.1l1.5-2.1 4.1 1.6v3.1A2.1 2.1 0 0 1 18.2 21 17.2 17.2 0 0 1 3 5.8a2.1 2.1 0 0 1 2.2-2.3z"/></svg></span></div><div class="wa-body">
+<div class="b-out audio-b"><span class="play">▶</span><svg class="wv" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><g fill="#8FA89A"><rect x="0" y="7" width="2.6" height="6" rx="1.3"/><rect x="5" y="4" width="2.6" height="12" rx="1.3"/><rect x="10" y="2" width="2.6" height="16" rx="1.3"/><rect x="15" y="5" width="2.6" height="10" rx="1.3"/><rect x="20" y="1" width="2.6" height="18" rx="1.3"/><rect x="25" y="3" width="2.6" height="14" rx="1.3"/><rect x="30" y="6" width="2.6" height="8" rx="1.3"/><rect x="35" y="2" width="2.6" height="16" rx="1.3"/><rect x="40" y="4" width="2.6" height="12" rx="1.3"/><rect x="45" y="7" width="2.6" height="6" rx="1.3"/><rect x="50" y="3" width="2.6" height="14" rx="1.3"/><rect x="55" y="1" width="2.6" height="18" rx="1.3"/><rect x="60" y="5" width="2.6" height="10" rx="1.3"/><rect x="65" y="6" width="2.6" height="8" rx="1.3"/><rect x="70" y="2" width="2.6" height="16" rx="1.3"/><rect x="75" y="4" width="2.6" height="12" rx="1.3"/><rect x="80" y="7" width="2.6" height="6" rx="1.3"/><rect x="85" y="5" width="2.6" height="10" rx="1.3"/><rect x="90" y="3" width="2.6" height="14" rx="1.3"/><rect x="95" y="6" width="2.6" height="8" rx="1.3"/></g></svg><span class="dur">0:06</span><span class="tm">14:10 <i class="ck"><svg viewBox="0 0 18 11" width="16" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.9l3 3 6.2-7.4"/><path d="M7.4 8.4l.5.5 6.2-7.4"/></svg></i></span></div>
+<div class="fala"><span>Você falou:</span>"Faz o orçamento do seu Carlos, instalação de um split de 12 mil."</div>
+<div class="b-in"><div class="pdf-prev"><div class="pp-h"><b>ORÇAMENTO</b><small>JR Refrigeração · Carlos Souza</small></div><div class="pp-r"><span>Mão de obra</span><b>R$ 1.080,00</b></div><div class="pp-r"><span>Material</span><b>R$ 310,00</b></div><div class="pp-r tot"><span>Total</span><span>R$ 1.390,00</span></div></div><div class="pdf-file"><i>PDF</i>Orçamento Carlos.pdf</div><span class="tm">14:11</span></div>
+</div><div class="wa-input"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="campo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#8A8A8E" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h6.5l7-7V7A3.5 3.5 0 0 0 17 3.5z"/><path d="M13.5 20.5V17a3.5 3.5 0 0 1 3.5-3.5h3.5"/></svg></span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8.6a2 2 0 0 1 2-2h2.2L8.8 4h6.4l1.6 2.6H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.9" r="3.6"/></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div></div></div></div><span class="dentro-selo s4"><i style="background:var(--zap);color:#fff;font-size:12px">✓</i>Orçamento em 30&nbsp;segundos</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span><span class="dentro-aba">No seu WhatsApp</span><h3>Faça o orçamento num áudio</h3><p>Você manda um áudio falando o serviço. Em 30&nbsp;segundos o OrçaFrio devolve o orçamento pronto, para você encaminhar ao cliente.</p></div></div>
+    </div>
+    <div class="center" style="margin-top:44px"><a class="btn" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub">Pagamento único · 7 dias de garantia</small></div>
+  </div>
+</section>
+
 
 <section class="passos">
   <div class="wrap">
@@ -699,7 +770,7 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
         </div>
       </div>
     </div>
-    <div class="center" style="margin-top:34px"><a class="btn" href="#preco">Acessar no WhatsApp agora</a></div>
+    <div class="center" style="margin-top:34px"><a class="btn" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub">Pagamento único · 7 dias de garantia</small></div>
   </div>
 </section>
 
@@ -747,99 +818,6 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
       </div>
 
     </div>
-  </div>
-</section>
-
-<section class="funcoes">
-  <div class="wrap">
-    <div class="center narrow">
-      <h2>Além do orçamento, você ainda pode fazer muito mais</h2>
-      <p class="lead">Tudo no mesmo app. Sem pagar nada a mais por isso.</p>
-    </div>
-    <div class="fn-grid">
-      <div class="fn-bloco">
-        <div class="fn-top"><span class="fn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3>Para fechar o serviço</h3></div>
-        <ul class="fn-lista">
-          <li><b>Usar a sua própria tabela de valores</b><span>Você coloca o seu preço uma vez. Todo orçamento sai com o seu valor.</span></li>
-          <li><b>Mandar o orçamento detalhado ou resumido</b><span>Você escolhe se o cliente vê a lista de material ou não.</span></li>
-          <li><b>Cobrar a visita e o deslocamento</b><span>Já entram no orçamento. Se o cliente não fechar, a viagem não foi de graça.</span></li>
-          <li><b>Cobrar antecipado no Pix</b><span>O orçamento já pede o sinal antes de você sair de casa.</span></li>
-          <li><b>Receber a aprovação do cliente</b><span>Ele aprova por um link, com um toque. Fica guardado o dia e a hora.</span></li>
-        </ul>
-      </div>
-      <div class="fn-bloco">
-        <div class="fn-top"><span class="fn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><h3>Depois do serviço</h3></div>
-        <ul class="fn-lista">
-          <li><b>Fazer a Ordem de Serviço</b><span>Com fotos do antes e depois. Se depois o cliente disser que você estragou algo, está tudo registrado.</span></li>
-          <li><b>Gerar o recibo</b><span>Já desconta o sinal que o cliente pagou.</span></li>
-          <li><b>Gerar o termo de garantia</b><span>Com a data do serviço, até quando vale e o que ela cobre.</span></li>
-          <li><b>Saber quem está na hora da limpeza</b><span>No mês fraco, você não precisa caçar cliente. O app mostra quem está na hora da limpeza, no prazo que você escolher.</span></li>
-          <li><b>Guardar a ficha de cada aparelho</b><span>Tudo o que você já fez em cada ar do cliente, num lugar só.</span></li>
-        </ul>
-      </div>
-      <div class="fn-bloco">
-        <div class="fn-top"><span class="fn-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Sem complicação</h3></div>
-        <ul class="fn-lista">
-          <li><b>Fica na tela do seu celular</b><span>Um toque e você vê os seus clientes e documentos.</span></li>
-          <li><b>Escrever quando não der para falar</b><span>O orçamento sai do mesmo jeito.</span></li>
-          <li><b>Trocar de celular sem perder nada</b><span>Seus orçamentos e clientes ficam guardados.</span></li>
-          <li><b>Baixar tudo em planilha ou PDF</b><span>Seus orçamentos são seus. Baixa quando quiser.</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="center" style="margin-top:30px"><a class="btn" href="#preco">Quero fazer tudo isso agora</a></div>
-  </div>
-</section>
-
-<section class="dentro">
-  <div class="wrap">
-    <div class="center narrow">
-      <span class="dentro-rot">O aplicativo por dentro</span>
-      <h2>Veja o aplicativo OrçaFrio por dentro</h2>
-    </div>
-        <div class="dentro-video">
-      <video class="dv" muted loop playsinline preload="none" poster="video-orcamento-whatsapp.jpg" data-src="video-orcamento-whatsapp.mp4" aria-label="Técnico em cima da escada manda um áudio no WhatsApp e mostra o orçamento em PDF que o OrçaFrio devolveu"></video>
-      <p class="dv-leg"><i></i>Ele manda um áudio direto no WhatsApp e recebe o orçamento na hora</p>
-    </div>
-    <div class="center narrow dentro-txt">
-      <p class="lead">É assim que ele fica na tela do seu celular. Com um toque você vê:</p>
-    </div>
-    <ul class="dentro-tops">
-      <li><i style="background:var(--sky)">R$</i>O seu preço</li>
-      <li><i style="background:var(--ok)">✓</i>Quem aprovou o orçamento</li>
-      <li><i style="background:var(--cta);color:#1B1300">!</i>Quem está na hora da limpeza</li>
-      <li class="zap"><i style="background:var(--zap)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></i>E o orçamento você faz direto no seu WhatsApp</li>
-    </ul>
-    <div class="dentro-grid">
-      <div class="dentro-cel dc1"><div class="dentro-fone"><div class="phone cel"><div class="screen app-scr"><div class="sb sb-app"><b>8:10</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="14.0" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div>
-<div class="pwa-top"><b>OrçaFrio</b><small>JR Refrigeração</small></div>
-<div class="pwa-body"><div class="pwa-t">Meus preços</div>
-<div class="pr-lista"><div class="pr-l"><span>Instalação split 9 mil</span><b>R$ 650,00</b></div><div class="pr-l"><span>Instalação split 12 mil</span><b>R$ 750,00</b></div><div class="pr-l"><span>Instalação split 18 mil</span><b>R$ 900,00</b></div><div class="pr-l"><span>Limpeza de split</span><b>R$ 180,00</b></div><div class="pr-l"><span>Visita técnica</span><b>R$ 80,00</b></div><div class="pr-l"><span>Tubo de cobre (metro)</span><b>R$ 42,00</b></div><div class="pr-l"><span>Isolamento e fita</span><b>R$ 45,00</b></div></div>
-<div class="pr-add">+ Adicionar serviço</div></div>
-<div class="pwa-nav"><span>Orçamentos</span><span>Lembretes</span><span class="on">Tabela</span></div>
-</div></div><span class="dentro-selo s1"><i style="background:var(--sky);color:#fff;font-size:10px">R$</i>Você define o preço</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/></svg></span><span class="dentro-aba">Aba Tabela</span><h3>Seu preço, do seu jeito</h3><p>Você coloca o valor de cada serviço uma vez. Todo orçamento sai com ele.</p></div></div>
-      <div class="dentro-cel dc2"><div class="dentro-fone"><div class="phone cel"><div class="screen app-scr"><div class="sb sb-app"><b>8:10</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="14.0" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div>
-<div class="pwa-top"><b>OrçaFrio</b><small>JR Refrigeração</small></div>
-<div class="pwa-body"><div class="pwa-t">Orçamentos</div>
-<div class="orc-c"><div class="lin"><b>Carlos Souza</b><strong>R$ 1.390,00</strong></div><small>Instalação split 12 mil</small><span class="st ok">Aprovado em 05/12 às 14h24</span><span class="sinal">Sinal pedido no Pix: <b>R$ 250,00</b></span></div>
-<div class="orc-c"><div class="lin"><b>Ana Lima</b><strong>R$ 360,00</strong></div><small>Limpeza de 2 splits</small><span class="st esp">Aguardando o cliente · enviado hoje às 9h10</span></div>
-<div class="orc-c"><div class="lin"><b>Marcos Pereira</b><strong>R$ 220,00</strong></div><small>Troca de capacitor</small><span class="st ok">Aprovado em 04/12 às 18h05</span></div></div>
-<div class="pwa-nav"><span class="on">Orçamentos</span><span>Lembretes</span><span>Tabela</span></div>
-</div></div><span class="dentro-selo s2"><i style="background:var(--ok);color:#fff;font-size:12px">✓</i>Aprovado com dia e hora</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="dentro-aba">Aba Orçamentos</span><h3>Saiba quem já aprovou</h3><p>Cada orçamento mostra se o cliente aprovou, o dia e a hora, e o sinal que você pediu no Pix.</p></div></div>
-      <div class="dentro-cel dc3"><div class="dentro-fone"><div class="phone cel"><div class="screen app-scr"><div class="sb sb-app"><b>8:10</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="14.0" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div>
-<div class="pwa-top"><span class="volta">‹ Voltar</span><b>Carlos Souza</b><small>Ficha do cliente</small></div>
-<div class="pwa-body"><div class="fi"><span>Aparelho</span><b>Split 12 mil BTUs</b><small>Sala</small></div>
-<div class="fi"><span>Serviço feito</span><b>06/12/2026 · Instalação</b><small>Ordem de Serviço nº 0128</small><small>Garantia até 06/03/2027</small></div>
-<div class="fi lp"><span>Próxima limpeza</span><b>06/06/2027</b><em>daqui a 6 meses</em></div></div>
-<div class="pwa-nav"><span>Orçamentos</span><span>Lembretes</span><span>Tabela</span></div>
-</div></div><span class="dentro-selo s3"><i style="background:var(--cta);color:#1B1300;font-size:12px">!</i>Hora da limpeza</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="dentro-aba">Ficha do cliente</span><h3>Saiba quem chamar no mês fraco</h3><p>Na ficha de cada cliente fica o aparelho, o que você já fez e quando é a próxima limpeza.</p></div></div>
-      <div class="dentro-cel dc4"><div class="dentro-fone"><div class="phone cel"><div class="screen"><div class="wa"><div class="sb"><b>14:11</b><span class="ilha"></span><span class="sis"><svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="0" y="8.2" width="3.2" height="3.8" rx=".9"/><rect x="4.9" y="5.8" width="3.2" height="6.2" rx=".9"/><rect x="9.8" y="3.2" width="3.2" height="8.8" rx=".9"/><rect x="14.7" y="0.4" width="3.2" height="11.6" rx=".9"/></svg><svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M1.6 4.4a9.3 9.3 0 0 1 12.8 0"/><path d="M4.1 7.1a5.8 5.8 0 0 1 7.8 0"/><circle cx="8" cy="10" r="1.25" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".6" y=".6" width="22" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="2.3" y="2.3" width="12.6" height="7.4" rx="1.7" fill="currentColor"/><rect x="23.7" y="4" width="1.8" height="4" rx=".9" fill="currentColor" fill-opacity=".4"/></svg></span></div><div class="wa-top"><span class="wa-volta"><svg viewBox="0 0 12 20" width="10" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg><em>8</em></span><span class="wa-av app"><svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-size="30" font-weight="800" fill="#0A2238" font-family="Archivo,Arial">O</text></svg></span><div class="wa-quem"><b>OrçaFrio</b><small>online</small></div><span class="wa-acoes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M15.5 10.6l6-3.4v9.6l-6-3.4z"/></svg><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5.2 3.5h3.1l1.6 4.1-2.1 1.5a11 11 0 0 0 7.1 7.1l1.5-2.1 4.1 1.6v3.1A2.1 2.1 0 0 1 18.2 21 17.2 17.2 0 0 1 3 5.8a2.1 2.1 0 0 1 2.2-2.3z"/></svg></span></div><div class="wa-body">
-<div class="b-out audio-b"><span class="play">▶</span><svg class="wv" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><g fill="#8FA89A"><rect x="0" y="7" width="2.6" height="6" rx="1.3"/><rect x="5" y="4" width="2.6" height="12" rx="1.3"/><rect x="10" y="2" width="2.6" height="16" rx="1.3"/><rect x="15" y="5" width="2.6" height="10" rx="1.3"/><rect x="20" y="1" width="2.6" height="18" rx="1.3"/><rect x="25" y="3" width="2.6" height="14" rx="1.3"/><rect x="30" y="6" width="2.6" height="8" rx="1.3"/><rect x="35" y="2" width="2.6" height="16" rx="1.3"/><rect x="40" y="4" width="2.6" height="12" rx="1.3"/><rect x="45" y="7" width="2.6" height="6" rx="1.3"/><rect x="50" y="3" width="2.6" height="14" rx="1.3"/><rect x="55" y="1" width="2.6" height="18" rx="1.3"/><rect x="60" y="5" width="2.6" height="10" rx="1.3"/><rect x="65" y="6" width="2.6" height="8" rx="1.3"/><rect x="70" y="2" width="2.6" height="16" rx="1.3"/><rect x="75" y="4" width="2.6" height="12" rx="1.3"/><rect x="80" y="7" width="2.6" height="6" rx="1.3"/><rect x="85" y="5" width="2.6" height="10" rx="1.3"/><rect x="90" y="3" width="2.6" height="14" rx="1.3"/><rect x="95" y="6" width="2.6" height="8" rx="1.3"/></g></svg><span class="dur">0:06</span><span class="tm">14:10 <i class="ck"><svg viewBox="0 0 18 11" width="16" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.9l3 3 6.2-7.4"/><path d="M7.4 8.4l.5.5 6.2-7.4"/></svg></i></span></div>
-<div class="fala"><span>Você falou:</span>"Faz o orçamento do seu Carlos, instalação de um split de 12 mil."</div>
-<div class="b-in"><div class="pdf-prev"><div class="pp-h"><b>ORÇAMENTO</b><small>JR Refrigeração · Carlos Souza</small></div><div class="pp-r"><span>Mão de obra</span><b>R$ 1.080,00</b></div><div class="pp-r"><span>Material</span><b>R$ 310,00</b></div><div class="pp-r tot"><span>Total</span><span>R$ 1.390,00</span></div></div><div class="pdf-file"><i>PDF</i>Orçamento Carlos.pdf</div><span class="tm">14:11</span></div>
-</div><div class="wa-input"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="campo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#8A8A8E" stroke-width="1.7" stroke-linejoin="round"><path d="M14 3.5H7A3.5 3.5 0 0 0 3.5 7v10A3.5 3.5 0 0 0 7 20.5h6.5l7-7V7A3.5 3.5 0 0 0 17 3.5z"/><path d="M13.5 20.5V17a3.5 3.5 0 0 1 3.5-3.5h3.5"/></svg></span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8.6a2 2 0 0 1 2-2h2.2L8.8 4h6.4l1.6 2.6H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.9" r="3.6"/></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div></div></div></div><span class="dentro-selo s4"><i style="background:var(--zap);color:#fff;font-size:12px">✓</i>Orçamento em 30&nbsp;segundos</span></div><div class="dentro-card"><span class="dentro-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg></span><span class="dentro-aba">No seu WhatsApp</span><h3>Faça o orçamento num áudio</h3><p>Você manda um áudio falando o serviço. Em 30&nbsp;segundos o OrçaFrio devolve o orçamento pronto, para você encaminhar ao cliente.</p></div></div>
-    </div>
-    <div class="center" style="margin-top:44px"><a class="btn" href="#preco">Quero o OrçaFrio no meu celular agora</a></div>
   </div>
 </section>
 
@@ -929,7 +907,7 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
       <span><b>Cliente vai fechar?</b> Manda o detalhado.</span>
       <span><b>Cliente só tá olhando?</b> Manda o resumido.</span>
     </div>
-    <div class="center" style="margin-top:28px"><a class="btn" href="#preco">Quero fazer orçamentos agora</a></div>
+    <div class="center" style="margin-top:28px"><a class="btn" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub">Pagamento único · 7 dias de garantia</small></div>
   </div>
 </section>
 
@@ -964,7 +942,7 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
 <div class="pwa-nav"><span>Orçamentos</span><span class="on">Lembretes</span><span>Tabela</span></div>
 </div></div></div>
     </div>
-    <div class="center" style="margin-top:34px"><a class="btn" href="#preco">Quero acessar agora</a></div>
+    <div class="center" style="margin-top:34px"><a class="btn" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub">Pagamento único · 7 dias de garantia</small></div>
   </div>
 </section>
 
@@ -980,25 +958,25 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
       <div class="ciclo"><div class="ciclo-p"><span class="ciclo-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Orçamento em PDF com o seu nome ou da sua empresa</b><span>O cliente confia antes de você chegar.</span></div><div class="ciclo-p"><span class="ciclo-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></span><b>Ordem de Serviço</b><span>Tudo combinado por escrito.</span></div><div class="ciclo-p"><span class="ciclo-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 10-4-1.7-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Termo de garantia</b><span>Ele sabe que pode contar com você.</span></div><div class="ciclo-p"><span class="ciclo-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><b>Lembrete de limpeza</b><span>Na hora certa, o app te avisa.</span></div><div class="ciclo-p"><span class="ciclo-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span><b>Ele chama você de novo</b><span>Sem pesquisar outro técnico.</span></div></div>
     </div>
     <p class="virada">Quem cobra barato faz um serviço. Você ganha um cliente.</p>
-    <div class="center" style="margin-top:22px"><a class="btn" href="#preco">Quero ganhar mais clientes</a></div>
+    <div class="center" style="margin-top:22px"><a class="btn" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub">Pagamento único · 7 dias de garantia</small></div>
   </div>
 </section>
 
-<section style="border-top:1px solid var(--line)">
+<section class="pilha">
   <div class="wrap">
     <h2 class="center">Tudo o que você leva</h2>
     <ul class="tudo">
-      <li>Orçamento falando</li>
-      <li>Sua tabela de valores</li>
-      <li>Orçamento detalhado ou resumido</li>
-      <li>Visita e deslocamento cobrados</li>
-      <li>Cobrar antecipado no Pix</li>
-      <li>Link para o cliente aprovar</li>
-      <li>Ordem de Serviço</li>
-      <li>Recibo, com ou sem sinal</li>
-      <li>Termo de garantia</li>
-      <li>Lembrete de limpeza no app</li>
-      <li>Ficha de cada aparelho</li>
+      <li>Orçamento falando<em>incluso</em></li>
+      <li>Sua tabela de valores<em>incluso</em></li>
+      <li>Orçamento detalhado ou resumido<em>incluso</em></li>
+      <li>Visita e deslocamento cobrados<em>incluso</em></li>
+      <li>Cobrar antecipado no Pix<em>incluso</em></li>
+      <li>Link para o cliente aprovar<em>incluso</em></li>
+      <li>Ordem de Serviço<em>incluso</em></li>
+      <li>Recibo, com ou sem sinal<em>incluso</em></li>
+      <li>Termo de garantia<em>incluso</em></li>
+      <li>Lembrete de limpeza no app<em>incluso</em></li>
+      <li>Ficha de cada aparelho<em>incluso</em></li>
     </ul>
     <h3 class="bonus-titulo"><span class="bonus-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B1300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3-5-3.5-5.5-1.5S9.5 8 12 8zM12 8c1.5-3 5-3.5 5.5-1.5S14.5 8 12 8z"/></svg></span>E ainda leva <span class="bonus-cor">3 bônus</span></h3>
     <div class="bonus-grid">
@@ -1054,13 +1032,14 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
       <div><span class="seg-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg></span>Seus dados não somem<small>trocou de celular, só fazer o login de novo</small></div>
       <div><span class="seg-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E76AB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 12.5l3-3M9.8 11.2l-1 1a1.8 1.8 0 0 0 2.5 2.5l1-1M14.2 12.8l1-1a1.8 1.8 0 0 0-2.5-2.5l-1 1"/><path d="M11 19h2"/></svg></span>Fica na tela do celular<small>um toque e está aberto</small></div>
     </div>
+    <div class="soma"><span>Tudo isso junto vale</span><s>R$ 299</s><b>Hoje, com desconto, você leva por R$ 97</b></div>
   </div>
 </section>
 
 <section class="preco" id="preco">
   <div class="wrap">
     <div class="center narrow">
-      <h2>Pagamento único, sem mensalidade</h2>
+      <h2>Tudo isso num pagamento só, sem mensalidade</h2>
       <p class="lead">Uma instalação já paga o seu OrçaFrio.</p>
     </div>
     <div class="price-box">
@@ -1076,6 +1055,14 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
       <svg width="76" height="76" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0A2238"/><circle cx="60" cy="60" r="47" fill="none" stroke="#FFB21A" stroke-width="2" stroke-dasharray="4 5"/><text x="60" y="66" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="44" fill="#fff">7</text><text x="60" y="88" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="12" fill="#BFE3F7">DIAS</text></svg>
       <div><b>Testa 7 dias.</b> Não gostou? Devolvemos seu dinheiro. Sem pergunta.</div>
     </div>
+    <div class="depois">
+      <h3>O que acontece depois que você paga</h3>
+      <ol>
+        <li><span><b>Você paga no Pix ou no cartão.</b></span></li>
+        <li><span><b>O acesso chega na hora,</b> no seu WhatsApp e no seu e-mail.</span></li>
+        <li><span><b>Você coloca os seus preços uma vez</b> e já manda o primeiro áudio.</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -1087,20 +1074,25 @@ fbq('track','ViewContent',{content_name:'OrçaFrio',content_type:'product',value
     <details><summary>O valor é o da minha cidade?</summary><p>O valor é o seu. A tabela 2027 te dá um ponto de partida.</p></details>
     <details><summary>Serve para limpeza e manutenção?</summary><p>Serve. Tudo o que você faz entra na sua tabela.</p></details>
     <details><summary>Tem mensalidade?</summary><p>Não. Paga R$ 97 uma vez.</p></details>
+    <details><summary>Tem aplicativo de graça ou mais barato. Por que pagar R$ 97?</summary><p>Porque aqui você não digita nada: fala num áudio no WhatsApp e o orçamento sai pronto, com o seu nome. E não para no orçamento: tem a Ordem de Serviço, o recibo que desconta o sinal, a garantia e o lembrete de limpeza. Você paga uma vez só, sem mensalidade. Uma instalação já paga o OrçaFrio.</p></details>
+    <details><summary>Vou ganhar mais dinheiro com isso?</summary><p>O OrçaFrio não faz milagre. Ele fecha os buracos por onde o dinheiro escapa: o orçamento chega na hora, antes do outro técnico; a visita entra no preço; o material não fica de fora; e no mês fraco você sabe quem chamar para a limpeza.</p></details>
     <details><summary>Como recebo?</summary><p>Na hora, no seu WhatsApp e no seu e-mail.</p></details>
     <details><summary>Como sei que não é golpe?</summary><p>O acesso chega na hora, no seu WhatsApp e no seu e-mail. E você tem 7 dias para testar. Não gostou, devolvemos o seu dinheiro.</p></details>
     <details><summary>Funciona no meu celular?</summary><p>Funciona em qualquer celular com WhatsApp. Se o microfone falhar, você escreve o serviço e o orçamento sai do mesmo jeito.</p></details>
     <details><summary>Precisa de internet?</summary><p>Precisa, do mesmo jeito que o WhatsApp precisa para mandar áudio.</p></details>
     <details><summary>Preciso ter MEI ou CNPJ?</summary><p>Não. O orçamento sai com o seu nome. Se você tem nome de empresa, pode usar.</p></details>
+    <details><summary>Meus orçamentos ficam guardados?</summary><p>Ficam. Trocou de celular, é só entrar de novo. E você baixa tudo em planilha ou PDF quando quiser.</p></details>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap narrow">
     <h2>Seu próximo orçamento pode sair pronto hoje</h2>
+    <p class="final-recap">Sem o OrçaFrio, o orçamento fica para a noite e o cliente some. Com ele, você fala 30&nbsp;segundos e o cliente recebe na hora o PDF com o seu nome.</p>
     <p class="final-quem">Para técnico e instalador de ar-condicionado que quer facilidade na hora de prestar serviço.</p>
-    <a class="btn" href="#preco" style="margin-top:8px">Quero meu OrçaFrio</a>
+    <a class="btn" href="#preco" style="margin-top:8px">Quero meu OrçaFrio por R$&nbsp;97</a>
     <div class="selos" style="justify-content:center;color:#CFE3F2"><span>R$ 97 uma vez só</span><span>7 dias de garantia</span></div>
+    <p class="ps"><b>P.S.</b> Você tem 7 dias para testar. Manda o primeiro áudio e vê o orçamento sair. Se não servir para você, devolvemos o seu dinheiro.</p>
   </div>
 </section>
 
