@@ -440,6 +440,14 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
 @media (min-width:821px) and (max-width:1080px){ .steps{grid-template-columns:repeat(2,1fr);max-width:720px;margin-left:auto;margin-right:auto} .step:not(:last-child)::after{display:none} }
 @media (max-width:820px){
   .hero-grid,.duo,.vd-grid{grid-template-columns:1fr}
+  /* celular (08/12/2026, pedido do Brenno): a foto do técnico sobe para logo abaixo do título.
+     O bloco de texto vira display:contents, então título, foto e o resto entram na mesma coluna e a ordem é dada por order. */
+  .hero-grid{display:flex;flex-direction:column;gap:0}
+  .hero-grid>div:first-child{display:contents}
+  .hero h1{order:1}
+  .hero-img{order:2;margin:6px 0 22px}
+  .hero-grid>div:first-child>*:not(h1){order:3}
+  .hero .btn{align-self:flex-start}
   .vd-grid{row-gap:26px}
   .steps{grid-template-columns:1fr;gap:34px;max-width:440px;margin-left:auto;margin-right:auto}
   .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-31px;transform:translateX(-50%)}
