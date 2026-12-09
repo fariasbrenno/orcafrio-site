@@ -609,6 +609,16 @@ body{background:var(--soft)}
 .resp li{list-style:none;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 16px rgba(10,34,56,.07);border-left:5px solid var(--cta)}
 .resp q{display:block;font-weight:700;color:var(--navy);quotes:"“" "”";margin-bottom:4px}
 .resp span{font-size:16.5px;color:var(--ink)}
+.diag{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+.diag li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.35;color:#E6EEF5}
+.diag li:before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 13px/22px Inter,sans-serif;text-align:center;margin-top:1px}
+.diag li.x:before{content:"✕";background:#E5484D;color:#fff}
+.diag li.v:before{content:"✓";background:var(--zap);color:#fff}
+.diag li.v{color:#9FB4C7}
+.resolve{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.resolve li{background:#fff;border-radius:14px;padding:13px 15px 13px 44px;position:relative;font-size:17px;box-shadow:0 6px 16px rgba(10,34,56,.07)}
+.resolve li:before{content:"✓";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--zap);color:#fff;font:800 12px/20px Inter,sans-serif;text-align:center}
+.paga{margin:18px 0 0;font-size:17px;font-weight:600;color:var(--navy)}
 .conta{background:#fff;border:2px solid var(--zap);border-radius:18px;padding:20px 18px;margin:22px 0 0;text-align:center}
 .conta .n{display:block;font:900 clamp(34px,10vw,46px)/1 Archivo,sans-serif;color:var(--navy);margin:6px 0}
 .conta p{margin:0 0 6px;font-size:17px}
@@ -795,13 +805,15 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 
 <script>
 (function(){
-var CHAVE='orcafrio_quiz_v1';
+var CHAVE='orcafrio_quiz_v2';
+var CAPA='../quiz-capa.jpg';
 var app=document.getElementById('app');
 var R={}; // respostas: id da pergunta -> índice da opção
 
 function tk(nome){try{if(window.clarity)clarity('event',nome);if(window.fbq)fbq('trackCustom',nome);}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function topo(){window.scrollTo(0,0);}
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(R));}catch(e){}}
 
 /* cenas desenhadas (WhatsApp e ficha), no estilo da página */
 var CENA={
@@ -810,23 +822,37 @@ var CENA={
  ficha:'<div class="qcena"><div class="ficha"><div><b>Dona Célia · 2 splits</b><em>limpeza há 8 meses</em></div><div><b>Seu Antônio · 1 split</b><em>limpeza há 11 meses</em></div><div><b>Padaria do Zé · 3 splits</b><em>limpeza há 7 meses</em></div></div></div>'
 };
 
-/* telas: 8 perguntas + 2 de ensino */
+/* telas: 8 perguntas + 2 de ensino. As telas de ensino mudam conforme o que a pessoa respondeu antes. */
 var TELAS=[
- {id:'q1',cena:'pedido',t:'Chegou essa mensagem. Quando o cliente recebe o seu orçamento?',o:['Na hora, pelo celular','Só à noite, quando chego em casa','No outro dia, ou quando der tempo']},
+ {id:'q1',cena:'pedido',t:'Quando o cliente pede orçamento, quanto tempo você leva para mandar?',o:['Na hora, pelo celular','Só à noite, quando chego em casa','No outro dia, ou quando der tempo']},
  {id:'q2',t:'Como o orçamento chega para o cliente?',o:['Escrevo o valor no zap','Mando um áudio falando o preço','Faço no papel e mando foto','Mando em PDF, com o meu nome']},
- {id:'q3',cena:'some',t:'Quantas vezes o cliente some depois que você passa o preço?',o:['Toda semana acontece','Umas vezes por mês','Quase nunca']},
- {id:'e1',ensina:'<p><b>A culpa não é sua.</b></p><p>O cliente costuma pedir preço para mais de um técnico.</p><p>Quem responde primeiro, com um orçamento que passa confiança, sai na frente.</p>'},
+ {id:'q3',cena:'some',t:'Quantas vezes o cliente some depois que você passa o preço?',o:['Sempre','Toda semana','Umas vezes por mês','Quase nunca']},
+ {id:'e1',ensina:ensino1},
  {id:'q4',t:'No orçamento, o material vai separado da mão de obra?',o:['Sempre, item por item','Às vezes, quando lembro','Não, passo um valor fechado']},
- {id:'q5',t:'Já esqueceu de cobrar a visita, um suporte ou uns metros de tubo?',o:['Já, várias vezes','Uma vez ou outra','Nunca esqueço']},
- {id:'e2',ensina:'<p><b>Ninguém guarda tudo de cabeça.</b></p><p>A cabeça segura umas 7 coisas de uma vez. Olha o que entra numa instalação:</p><div class="chips-mat"><span>Tubo</span><span>Isolamento</span><span>Cabo</span><span>Suporte</span><span>Dreno</span><span>Disjuntor</span><span>Fita</span><span>Parafuso e bucha</span><span>Visita</span><span>Mão de obra</span></div><p style="margin-top:12px">Basta esquecer um para o lucro do serviço ir embora.</p>'},
+ {id:'q5',t:'Já esqueceu de cobrar a visita, um suporte ou material extra?',o:['Já, várias vezes','Uma vez ou outra','Nunca esqueço']},
+ {id:'e2',ensina:ensino2},
  {id:'q6',cena:'ficha',t:'No mês fraco, você chama os clientes antigos para fazer limpeza?',o:['Chamo todos','Só quando lembro','Não, espero me chamarem']},
  {id:'q7',t:'Quanto você cobra, em média, por uma instalação de split?',o:['Até R$ 450','De R$ 450 a R$ 600','De R$ 600 a R$ 800','Mais de R$ 800']},
  {id:'q8',t:'Se desse para mandar o orçamento em 30 segundos, só falando um áudio no WhatsApp, você usaria?',o:['Com certeza','Quero ver como funciona']}
 ];
 var NPERG=TELAS.filter(function(t){return t.o;}).length;
 
-function salvar(fim){try{localStorage.setItem(CHAVE,JSON.stringify({r:R,fim:!!fim}));}catch(e){}}
-function ler(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null');}catch(e){return null;}}
+/* respostas que mostram um ponto fraco (índice da opção) */
+var FRACO={q1:[1,2],q2:[0,1,2],q3:[0,1,2],q4:[1,2],q5:[0,1],q6:[1,2]};
+function fraco(id){return R[id]!==undefined&&FRACO[id].indexOf(R[id])>=0;}
+
+var MATERIAIS='<div class="chips-mat"><span>Tubo</span><span>Isolamento</span><span>Cabo</span><span>Suporte</span><span>Dreno</span><span>Disjuntor</span><span>Fita</span><span>Parafuso e bucha</span><span>Visita</span><span>Mão de obra</span></div>';
+
+function ensino1(){
+  if(fraco('q3'))return '<p><b>A culpa não é sua.</b></p><p>O cliente pede preço para mais de um técnico.</p><p>Quem responde primeiro, com um orçamento que passa confiança, fica com o serviço.</p>';
+  if(fraco('q1'))return '<p><b>O cliente não espera.</b></p><p>Ele pede preço para mais de um técnico ao mesmo tempo.</p><p>Enquanto o seu orçamento não chega, quem respondeu primeiro já marcou a visita.</p>';
+  return '<p><b>Muito bom.</b></p><p>Você responde rápido e o cliente confia em você.</p><p>Isso já te coloca na frente da maioria dos técnicos.</p>';
+}
+function ensino2(){
+  if(fraco('q5'))return '<p><b>Ninguém guarda tudo de cabeça.</b></p><p>Olha quanta coisa entra numa instalação:</p>'+MATERIAIS+'<p style="margin-top:12px">Basta esquecer um para o lucro do serviço ir embora.</p>';
+  if(fraco('q4'))return '<p><b>Valor fechado assusta.</b></p><p>Quando o cliente vê um número só, acha caro e vai procurar outro.</p><p>Quando ele vê item por item, entende o que está pagando:</p>'+MATERIAIS;
+  return '<p><b>Você é organizado.</b></p><p>Separa tudo e não esquece de cobrar nada.</p><p>Mas olha quanta coisa você digita em cada orçamento:</p>'+MATERIAIS+'<p style="margin-top:12px">É esse tempo que dá para ganhar de volta.</p>';
+}
 
 function barra(i){
   var feitas=TELAS.slice(0,i).filter(function(t){return t.o;}).length;
@@ -837,9 +863,9 @@ function barra(i){
 
 function capa(){
   app.innerHTML='<div class="qz"><div class="tela" style="padding-top:18px">'+
-   '<h1>Descubra em 1 minuto quanto serviço você está perdendo por causa do orçamento</h1>'+
+   '<h1>Técnico de ar‑condicionado: descubra em 1 minuto quanto serviço você está perdendo por causa do orçamento</h1>'+
    '<div class="capa-sub"><span>8 perguntas rápidas</span><span>Só tocar</span><span>Grátis</span></div>'+
-   '<img class="capa-foto" src="../dor-noite.jpg" alt="Técnico de ar-condicionado fazendo orçamento à noite" width="1672" height="941">'+
+   '<img class="capa-foto" src="'+CAPA+'" alt="Técnico de ar-condicionado preocupado, anotando o orçamento no caderno" width="1200" height="800">'+
    '<button class="btn cheio" id="comecar">Começar o teste</button></div></div>';
   document.getElementById('comecar').onclick=function(){tk('quiz_inicio');tela(0);};
 }
@@ -848,7 +874,7 @@ function tela(i){
   if(i>=TELAS.length){analise();return;}
   var t=TELAS[i],h='<div class="qz">'+barra(i)+'<div class="tela">';
   if(t.ensina){
-    h+='<div class="ensina">'+t.ensina+'</div><button class="btn cheio" id="seguir">Continuar</button>';
+    h+='<div class="ensina">'+t.ensina()+'</div><button class="btn cheio" id="seguir">Continuar</button>';
   }else{
     h+=(t.cena?CENA[t.cena]:'')+'<h2>'+esc(t.t)+'</h2><div class="ops">';
     t.o.forEach(function(op,k){h+='<button class="op'+(R[t.id]===k?' sel':'')+'" data-k="'+k+'"><i></i><span>'+esc(op)+'</span></button>';});
@@ -859,14 +885,16 @@ function tela(i){
   if(t.ensina){document.getElementById('seguir').onclick=function(){tk('quiz_'+t.id);tela(i+1);};return;}
   app.querySelectorAll('.op').forEach(function(b){b.onclick=function(){
     app.querySelectorAll('.op').forEach(function(x){x.classList.remove('sel');});
-    b.classList.add('sel');R[t.id]=+b.getAttribute('data-k');salvar(false);tk('quiz_'+t.id);
+    b.classList.add('sel');R[t.id]=+b.getAttribute('data-k');salvar();
+    tk('quiz_'+t.id);tk('quiz_'+t.id+'_'+(R[t.id]+1));
+    try{if(window.clarity)clarity('set','quiz_'+t.id,String(R[t.id]+1));}catch(e){}
     setTimeout(function(){tela(i+1);},260);
   };});
 }
 
 function analise(){
-  var linhas=['Vendo quanto tempo o cliente espera','Conferindo o que fica fora do orçamento','Calculando quanto isso custa'];
-  app.innerHTML='<div class="qz"><div class="tela analise"><div class="anel" id="anel"><b id="pct">0%</b></div><h2>Montando o seu diagnóstico...</h2><ul>'+
+  var linhas=['Vendo quanto tempo o cliente espera','Conferindo o que fica fora do orçamento','Montando o seu diagnóstico'];
+  app.innerHTML='<div class="qz"><div class="tela analise"><div class="anel" id="anel"><b id="pct">0%</b></div><h2>Analisando as suas respostas...</h2><ul>'+
     linhas.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul></div></div>';
   topo();
   var lis=app.querySelectorAll('.analise li'),anel=document.getElementById('anel'),pct=document.getElementById('pct');
@@ -874,67 +902,70 @@ function analise(){
   function passo(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/T);var n=Math.round(p*100);
     anel.style.setProperty('--p',n);pct.textContent=n+'%';
     lis.forEach(function(li,k){if(p>=(k+1)/lis.length-0.01)li.classList.add('ok');});
-    if(p<1)requestAnimationFrame(passo);else setTimeout(function(){salvar(true);tk('quiz_resultado');resultado();},350);}
+    if(p<1)requestAnimationFrame(passo);else setTimeout(function(){var nf=ORDEM.filter(fraco).length;tk('quiz_resultado');tk('quiz_resultado_'+nf+'_pontos');try{if(window.clarity)clarity('set','quiz_pontos',String(nf));}catch(e){}resultado();},350);}
   requestAnimationFrame(passo);
 }
 
-/* ---------- resultado ---------- */
-var FRASE={
- q1:{1:'Com o OrçaFrio, o orçamento sai em 30 segundos, ainda no serviço, antes do outro técnico.',2:'Com o OrçaFrio, o orçamento sai em 30 segundos, ainda no serviço, antes do outro técnico.'},
- q2:{0:'Valor solto no zap não passa confiança. Com o OrçaFrio, o cliente recebe um PDF com o seu nome, a mão de obra e o material separados.',1:'Preço falado o cliente esquece. Com o OrçaFrio, o seu áudio vira um PDF com o seu nome, que fica guardado no zap dele.',2:'Foto de papel é difícil de ler. Com o OrçaFrio, sai um PDF limpo, com o seu nome.'},
- q3:{0:'Cliente some quando o orçamento não passa confiança. Com o OrçaFrio, ele recebe um orçamento com cara de empresa e um link para aprovar.',1:'Cliente some quando o orçamento não passa confiança. Com o OrçaFrio, ele recebe um orçamento com cara de empresa e um link para aprovar.'},
- q4:{1:'Valor fechado faz o cliente achar caro. No OrçaFrio, o material e a mão de obra saem separados, item por item.',2:'Valor fechado faz o cliente achar caro. No OrçaFrio, o material e a mão de obra saem separados, item por item.'},
- q5:{0:'No OrçaFrio, a sua tabela de valores entra sozinha: a visita e o material não ficam de fora.',1:'No OrçaFrio, a sua tabela de valores entra sozinha: a visita e o material não ficam de fora.'},
- q6:{1:'No mês fraco, o OrçaFrio te mostra quem está na hora de fazer limpeza.',2:'No mês fraco, o OrçaFrio te mostra quem está na hora de fazer limpeza.'}
+/* ---------- resultado: diagnóstico pelo que a pessoa marcou ---------- */
+var ORDEM=['q1','q3','q4','q5','q2','q6'];
+/* um tópico curto para cada resposta: ponto fraco (x) ou ponto forte (v) */
+var TOPICO={
+ q1:['Você manda o orçamento na hora.','O cliente espera até a noite pelo seu orçamento.','O cliente espera até o outro dia pelo seu orçamento.'],
+ q2:['O preço vai solto no zap, sem o seu nome.','O preço vai num áudio, que o cliente esquece.','O orçamento vai em foto de papel, difícil de ler.','O orçamento vai em PDF, com o seu nome.'],
+ q3:['O cliente some sempre depois do preço.','Toda semana tem cliente que some depois do preço.','Todo mês tem cliente que some depois do preço.','O cliente quase nunca some depois do preço.'],
+ q4:['Material e mão de obra vão separados.','Às vezes o material vai junto com a mão de obra.','O preço vai fechado, e o cliente acha caro.'],
+ q5:['Já ficou visita ou material sem cobrar, várias vezes.','De vez em quando, fica visita ou material sem cobrar.','Você não esquece de cobrar nada.'],
+ q6:['Você chama os clientes antigos no mês fraco.','Você só chama os clientes antigos quando lembra.','No mês fraco, você espera o cliente chamar.']
 };
-var ORDEM=['q1','q3','q2','q4','q5','q6'];
-function textoOp(id){var t=TELAS.filter(function(x){return x.id===id;})[0];return t.o[R[id]];}
-function fraco(id){return FRASE[id]&&R[id]!==undefined&&FRASE[id][R[id]]!==undefined;}
-function brl(n){return 'R$ '+n.toLocaleString('pt-BR');}
+/* o que o OrçaFrio resolve, para cada ponto fraco */
+var SOLUCAO={
+ q1:'O orçamento sai em 30 segundos, ainda no serviço, antes do outro técnico.',
+ q2:'O cliente recebe um PDF caprichado, com o seu nome ou o nome da sua empresa.',
+ q3:'O orçamento chega com cara de empresa e um link para o cliente aprovar.',
+ q4:'Material e mão de obra saem separados, item por item, sem você digitar.',
+ q5:'A sua tabela de valores entra sozinha: visita e material não ficam de fora.',
+ q6:'No mês fraco, ele te mostra quem está na hora de fazer limpeza.'
+};
+var TITULO={
+ q1:'Você está perdendo serviço pela demora.',
+ q3:'O seu orçamento não está segurando o cliente.',
+ q4:'O seu preço fechado está assustando o cliente.',
+ q5:'Tem dinheiro ficando de fora do seu orçamento.',
+ q2:'O seu orçamento pode passar mais confiança.',
+ q6:'Tem serviço parado na sua lista de clientes.'
+};
 
-function titulo(){
-  if(fraco('q1'))return['O seu problema é a demora.','O cliente fecha com quem responde primeiro. Enquanto o seu orçamento não chega, outro técnico chega antes.'];
-  if(fraco('q3'))return['O seu orçamento não está passando confiança.','Você responde rápido, mas o cliente ainda some. O que falta é o orçamento ter cara de empresa.'];
-  if(fraco('q4')||fraco('q5'))return['Tem dinheiro ficando de fora do seu orçamento.','Material junto com a mão de obra, ou visita esquecida, é serviço feito pela metade do preço.'];
-  if(fraco('q2'))return['O seu orçamento pode passar mais confiança.','Do jeito que chega hoje, o cliente compara só o preço.'];
-  if(fraco('q6'))return['Tem serviço parado na sua lista de clientes.','Quem já é seu cliente precisa de limpeza, e no mês fraco é isso que enche a agenda.'];
-  return['O seu orçamento já está bem feito.','Dá para fazer igual, só que falando, em 30 segundos.'];
-}
-
-function conta(nenhum){
-  var k=R.q7;if(k===undefined)return '';
-  var base=[450,450,600,800][k],ate=(k===0);
-  var q=ate?'até':'pelo menos';
-  return '<div class="conta"><p>'+(nenhum?'Se o orçamento mais rápido te fizer fechar só <b>1 instalação a mais por mês</b>, são ':'Se você perde só <b>1 instalação por mês</b> por causa disso, são ')+q+'</p><span class="n">'+brl(base)+'</span><p>por mês. Em um ano, '+q+' <b>'+brl(base*12)+'</b>.</p><p class="rs">O OrçaFrio custa <b>R$&nbsp;97, uma vez só</b>.</p></div>';
-}
-
-function verao(){
-  var d=new Date(),m=d.getMonth()+1,dia=d.getDate();
-  if((m===12&&dia<21)||(m===11))return '<p class="verao">☀️ O verão começa em 21 de dezembro. É quando mais gente pede orçamento de ar-condicionado.</p>';
-  if((m===12&&dia>=21)||m<=2||(m===3&&dia<20))return '<p class="verao">☀️ É verão: a época em que mais gente pede orçamento de ar-condicionado.</p>';
-  return '';
+function paga(){
+  var k=R.q7;
+  if(k===undefined||k===0)return 'Uma só instalação já paga o OrçaFrio, que custa R$&nbsp;97, uma vez só.';
+  return 'Uma só instalação sua paga o OrçaFrio mais de '+[0,4,6,8][k]+' vezes. Ele custa R$&nbsp;97, uma vez só.';
 }
 
 function resultado(){
-  var tt=titulo(),itens=ORDEM.filter(fraco).slice(0,3);
-  var h='<div class="res-topo"><div class="res-bloco" style="padding-top:0"><span class="rot">O seu diagnóstico</span><h1>'+tt[0]+'</h1><p>'+tt[1]+'</p></div></div><div class="res-bloco">';
-  if(itens.length){
-    h+='<h3 style="margin:0 0 12px">Você respondeu:</h3><ul class="resp" style="padding:0">';
-    itens.forEach(function(id){h+='<li><q>'+esc(textoOp(id))+'</q><span>'+FRASE[id][R[id]]+'</span></li>';});
-    h+='</ul>';
-  }
-  h+=conta(!itens.length)+verao();
+  var fracos=ORDEM.filter(fraco),fortes=ORDEM.filter(function(id){return R[id]!==undefined&&!fraco(id);});
+  var n=fracos.length,h1,sub;
+  if(!n){h1='Você já faz tudo certo. Agora dá para fazer em 30 segundos.';sub='O seu orçamento já é bem feito. O OrçaFrio faz igual, só que falando um áudio.';}
+  else{h1=TITULO[fracos[0]];sub=(n===1?'Encontramos 1 ponto que faz':'Encontramos '+n+' pontos que fazem')+' você perder serviço ou dinheiro:';}
+  var h='<div class="res-topo"><div class="res-bloco" style="padding-top:0"><span class="rot">O seu diagnóstico</span><h1>'+h1+'</h1><p>'+sub+'</p>';
+  h+='<ul class="diag">';
+  fracos.forEach(function(id){h+='<li class="x">'+TOPICO[id][R[id]]+'</li>';});
+  fortes.forEach(function(id){h+='<li class="v">'+TOPICO[id][R[id]]+'</li>';});
+  h+='</ul></div></div><div class="res-bloco">';
+  h+='<h3 style="margin:0 0 12px">'+(n?'O que o OrçaFrio resolve para você:':'O que o OrçaFrio faz por você:')+'</h3><ul class="resolve">';
+  if(n){fracos.slice(0,3).forEach(function(id){h+='<li>'+SOLUCAO[id]+'</li>';});}
+  else{['O orçamento sai em 30 segundos, só falando um áudio no WhatsApp.','Com o seu nome, item por item, do jeito que você já faz.','Sobra tempo para fazer mais serviço no mesmo dia.'].forEach(function(t){h+='<li>'+t+'</li>';});}
+  h+='</ul><p class="paga">'+paga()+'</p>';
+  h+='<p class="verao">☀️ Na época de calor da sua região, chega pedido de orçamento todo dia. Quem responde primeiro fica com o serviço.</p>';
   h+='<div class="res-video"><video muted loop playsinline autoplay preload="metadata" poster="../video-orcamento-whatsapp.jpg" src="../video-orcamento-whatsapp.mp4" aria-label="Técnico manda um áudio no WhatsApp e recebe o orçamento em PDF"></video><p>Ele manda um áudio no WhatsApp e o orçamento volta pronto</p></div>';
   h+='<div class="res-cta"><a class="btn cheio" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub" style="text-align:center">Pagamento único · 7 dias de garantia</small></div>';
   h+='<button class="refazer" id="refazer">Refazer o teste</button></div>';
   app.innerHTML=h;topo();
   document.getElementById('oferta').hidden=false;
-  document.getElementById('refazer').onclick=function(){R={};try{localStorage.removeItem(CHAVE);}catch(e){}document.getElementById('oferta').hidden=true;capa();};
+  document.getElementById('refazer').onclick=function(){R={};salvar();document.getElementById('oferta').hidden=true;capa();};
 }
 
-/* quem volta cai no resultado que já tinha */
-var antes=ler();
-if(antes&&antes.fim&&antes.r){R=antes.r;resultado();}else{capa();}
+/* sempre começa pela capa: quem volta faz o teste de novo, com as respostas de agora */
+capa();
 })();
 </script>
 <script>
