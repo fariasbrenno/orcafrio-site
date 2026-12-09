@@ -423,12 +423,13 @@ details p{color:var(--muted);margin:0 0 15px}
 .soma s{font-family:Archivo,Inter,sans-serif;font-size:34px;font-weight:900;color:#D92D20;text-decoration-thickness:3px}
 .soma b{font-family:Archivo,Inter,sans-serif;font-size:19px;color:var(--navy)}
 #preco{scroll-margin-top:12px}
-.depois{max-width:500px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.depois h3{margin:0 0 10px;font-size:19px;color:var(--navy);text-align:center}
-.depois ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:10px}
-.depois li{counter-increment:d;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
-.depois li:before{content:counter(d);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cta);color:#1B1300;font-weight:900;font-family:Archivo,Inter,sans-serif;font-size:15px}
-.depois b{color:var(--navy)}
+/* 09/12/2026: era .depois e batia com a coluna "Depois" do antes e depois (a coluna ganhava caixa branca). */
+.pos-pagamento{max-width:500px;margin:26px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.pos-pagamento h3{margin:0 0 10px;font-size:19px;color:var(--navy);text-align:center}
+.pos-pagamento ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:10px}
+.pos-pagamento li{counter-increment:d;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.pos-pagamento li:before{content:counter(d);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cta);color:#1B1300;font-weight:900;font-family:Archivo,Inter,sans-serif;font-size:15px}
+.pos-pagamento b{color:var(--navy)}
 .final-recap{color:#DCEAF5;font-size:19px;max-width:560px;margin:0 auto 18px}
 .ps{max-width:560px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#DCEAF5;font-size:17px;text-align:left}
 .ps b{color:var(--cta)}
@@ -1068,7 +1069,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
       <svg width="76" height="76" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0A2238"/><circle cx="60" cy="60" r="47" fill="none" stroke="#FFB21A" stroke-width="2" stroke-dasharray="4 5"/><text x="60" y="66" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="44" fill="#fff">7</text><text x="60" y="88" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="12" fill="#BFE3F7">DIAS</text></svg>
       <div><b>Testa 7 dias.</b> Não gostou? Devolvemos seu dinheiro. Sem pergunta.</div>
     </div>
-    <div class="depois">
+    <div class="pos-pagamento">
       <h3>O que acontece depois que você paga</h3>
       <ol>
         <li><span><b>Você paga no Pix ou no cartão.</b></span></li>
