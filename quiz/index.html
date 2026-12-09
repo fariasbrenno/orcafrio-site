@@ -618,6 +618,18 @@ body{background:var(--soft)}
 .resolve{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .resolve li{background:#fff;border-radius:14px;padding:13px 15px 13px 44px;position:relative;font-size:17px;box-shadow:0 6px 16px rgba(10,34,56,.07)}
 .resolve li:before{content:"✓";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--zap);color:#fff;font:800 12px/20px Inter,sans-serif;text-align:center}
+.leva{background:#fff;border:2px solid var(--zap);border-radius:18px;padding:18px 16px;margin:24px 0 0;box-shadow:0 10px 26px rgba(10,34,56,.1)}
+.leva h3{margin:0 0 10px;font-size:20px;color:var(--navy)}
+.leva ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.leva li{position:relative;padding-left:28px;font-size:16px;line-height:1.35}
+.leva li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--zap);color:#fff;font:800 12px/20px Inter,sans-serif;text-align:center}
+.leva .gr{white-space:nowrap;font-weight:800;color:#C77700}
+.leva .gr s{font-weight:600;color:var(--muted);margin-right:4px}
+.leva-preco{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);text-align:center;font-size:18px;color:var(--ink)}
+.leva-preco s{color:var(--muted)}
+.leva-preco b{font:900 30px/1 Archivo,sans-serif;color:var(--navy);margin-left:4px}
+.leva-preco small{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.ver-tudo{display:block;text-align:center;margin:14px 0 0;font-size:15px;font-weight:600;color:var(--navy2);text-decoration:underline}
 .paga{margin:18px 0 0;font-size:17px;font-weight:600;color:var(--navy)}
 .conta{background:#fff;border:2px solid var(--zap);border-radius:18px;padding:20px 18px;margin:22px 0 0;text-align:center}
 .conta .n{display:block;font:900 clamp(34px,10vw,46px)/1 Archivo,sans-serif;color:var(--navy);margin:6px 0}
@@ -957,7 +969,14 @@ function resultado(){
   h+='</ul><p class="paga">'+paga()+'</p>';
   h+='<p class="verao">☀️ Na época de calor da sua região, chega pedido de orçamento todo dia. Quem responde primeiro fica com o serviço.</p>';
   h+='<div class="res-video"><video muted loop playsinline autoplay preload="metadata" poster="../video-orcamento-whatsapp.jpg" src="../video-orcamento-whatsapp.mp4" aria-label="Técnico manda um áudio no WhatsApp e recebe o orçamento em PDF"></video><p>Ele manda um áudio no WhatsApp e o orçamento volta pronto</p></div>';
-  h+='<div class="res-cta"><a class="btn cheio" href="#preco">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub" style="text-align:center">Pagamento único · 7 dias de garantia</small></div>';
+  h+='<div class="leva"><h3>Você leva hoje:</h3><ul>'+
+   '<li><b>OrçaFrio:</b> orçamento falando, recibo, Ordem de Serviço, garantia e lembrete de limpeza</li>'+
+   '<li><b>Bônus 1:</b> Mensagens prontas para o zap <span class="gr"><s>R$&nbsp;67</s> Grátis</span></li>'+
+   '<li><b>Bônus 2:</b> Tabela de valores 2027 <span class="gr"><s>R$&nbsp;67</s> Grátis</span></li>'+
+   '<li><b>Bônus 3:</b> WhatsApp mais profissional <span class="gr"><s>R$&nbsp;67</s> Grátis</span></li>'+
+   '</ul><p class="leva-preco">De <s>R$&nbsp;299</s> por <b>R$&nbsp;97</b><small>ou 12x de R$&nbsp;10,98 · pagamento único</small></p></div>';
+  h+='<div class="res-cta"><a class="btn cheio" href="https://go.pepperpay.com.br/irwiu" target="_blank" rel="noopener">Quero meu OrçaFrio por R$&nbsp;97</a><small class="btn-sub" style="text-align:center">Pix ou cartão · 7 dias de garantia · acesso na hora</small>'+
+   '<a class="ver-tudo" href="#preco">Ver tudo o que vem no app</a></div>';
   h+='<button class="refazer" id="refazer">Refazer o teste</button></div>';
   app.innerHTML=h;topo();
   document.getElementById('oferta').hidden=false;
